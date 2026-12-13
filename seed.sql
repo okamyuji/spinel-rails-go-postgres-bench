@@ -1,0 +1,14 @@
+CREATE TABLE customers(id bigserial primary key, name varchar not null, email varchar not null, region varchar not null);
+CREATE TABLE products(id bigserial primary key, name varchar not null, price_cents integer not null);
+CREATE TABLE orders(id bigserial primary key, customer_id bigint not null, status varchar not null, total_cents integer not null, ordered_on varchar not null, note varchar);
+CREATE TABLE order_items(id bigserial primary key, order_id bigint not null, product_id bigint not null, quantity integer not null, unit_price_cents integer not null);
+INSERT INTO customers(name,email,region) SELECT 'Customer '||i,'c'||i||'@example.com',(array['east','west','north','south'])[1+i%4] FROM generate_series(1,10000) i;
+INSERT INTO products(name,price_cents) SELECT 'Product '||i, 100+(i*37)%9900 FROM generate_series(1,1000) i;
+INSERT INTO orders(customer_id,status,total_cents,ordered_on) SELECT 1+(i*7919)%10000,(array['pending','paid','shipped','cancelled'])[1+(i*31)%4],1000+(i*13)%90000,to_char(date '2026-01-01'+(i%330),'YYYY-MM-DD') FROM generate_series(1,200000) i;
+INSERT INTO order_items(order_id,product_id,quantity,unit_price_cents) SELECT o,1+(o*31+k*97)%1000,1+(o+k)%5,100+(o*k)%9000 FROM generate_series(1,200000) o, generate_series(1,3) k;
+CREATE UNIQUE INDEX index_customers_on_email ON customers(email);
+CREATE INDEX index_orders_on_customer_id ON orders(customer_id);
+CREATE INDEX index_orders_on_status_and_id ON orders(status,id);
+CREATE INDEX index_orders_on_ordered_on ON orders(ordered_on);
+CREATE INDEX index_order_items_on_order_id ON order_items(order_id);
+VACUUM ANALYZE;

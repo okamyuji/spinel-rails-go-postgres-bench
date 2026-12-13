@@ -1,0 +1,10 @@
+FROM ruby:4.0-slim-trixie
+RUN apt-get update -qq && apt-get install -y --no-install-recommends build-essential libpq-dev libyaml-dev libjemalloc2 && rm -rf /var/lib/apt/lists/*
+WORKDIR /a
+ENV RAILS_ENV=production BUNDLE_WITHOUT=development:test SECRET_KEY_BASE_DUMMY=1 RUBY_YJIT_ENABLE=1
+COPY rails/Gemfile ./
+RUN bundle install
+COPY rails/ .
+RUN ln -s /usr/lib/*/libjemalloc.so.2 /usr/local/lib/libjemalloc.so
+ENV LD_PRELOAD=/usr/local/lib/libjemalloc.so
+CMD ["bundle","exec","puma","-C","config/puma.rb"]

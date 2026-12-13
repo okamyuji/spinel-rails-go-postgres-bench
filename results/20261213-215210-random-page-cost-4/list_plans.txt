@@ -1,0 +1,52 @@
+## pending offset 0
+  ->  Index Scan Backward using orders_pkey on orders  (cost=0.42..8593.12 rows=66367 width=70) (actual time=0.035..0.065 rows=50 loops=1)
+Execution Time: 0.084 ms
+## pending offset 100
+  ->  Index Scan Backward using orders_pkey on orders  (cost=0.42..8593.12 rows=66367 width=70) (actual time=0.029..0.067 rows=150 loops=1)
+Execution Time: 0.084 ms
+## pending offset 450
+  ->  Index Scan Backward using orders_pkey on orders  (cost=0.42..8593.12 rows=66367 width=70) (actual time=0.027..0.114 rows=500 loops=1)
+Execution Time: 0.136 ms
+## paid offset 0
+  ->  Index Scan Backward using orders_pkey on orders  (cost=0.42..8593.12 rows=55457 width=70) (actual time=3.077..3.092 rows=50 loops=1)
+        Rows Removed by Filter: 30892
+Execution Time: 3.106 ms
+## paid offset 100
+  ->  Index Scan Backward using orders_pkey on orders  (cost=0.42..8593.12 rows=55457 width=70) (actual time=3.148..3.184 rows=150 loops=1)
+        Rows Removed by Filter: 31192
+Execution Time: 3.200 ms
+## paid offset 450
+  ->  Index Scan Backward using orders_pkey on orders  (cost=0.42..8593.12 rows=55457 width=70) (actual time=3.067..3.190 rows=500 loops=1)
+        Rows Removed by Filter: 32242
+Execution Time: 3.211 ms
+## shipped offset 0
+  ->  Index Scan Backward using orders_pkey on orders  (cost=0.42..8593.12 rows=54694 width=70) (actual time=3.128..3.143 rows=50 loops=1)
+        Rows Removed by Filter: 30893
+Execution Time: 3.156 ms
+## shipped offset 100
+  ->  Index Scan Backward using orders_pkey on orders  (cost=0.42..8593.12 rows=54694 width=70) (actual time=3.116..3.152 rows=150 loops=1)
+        Rows Removed by Filter: 31193
+Execution Time: 3.167 ms
+## shipped offset 450
+  ->  Index Scan Backward using orders_pkey on orders  (cost=0.42..8593.12 rows=54694 width=70) (actual time=3.128..3.244 rows=500 loops=1)
+        Rows Removed by Filter: 32243
+Execution Time: 3.265 ms
+## cancelled offset 0
+  ->  Index Scan Backward using orders_pkey on orders  (cost=0.42..8593.12 rows=54779 width=70) (actual time=3.118..3.132 rows=50 loops=1)
+        Rows Removed by Filter: 30894
+Execution Time: 3.145 ms
+## cancelled offset 100
+  ->  Index Scan Backward using orders_pkey on orders  (cost=0.42..8593.12 rows=54779 width=70) (actual time=3.213..3.248 rows=150 loops=1)
+        Rows Removed by Filter: 31194
+Execution Time: 3.264 ms
+## cancelled offset 450
+  ->  Index Scan Backward using orders_pkey on orders  (cost=0.42..8593.12 rows=54779 width=70) (actual time=3.067..3.179 rows=500 loops=1)
+        Rows Removed by Filter: 32244
+Execution Time: 3.199 ms
+id|0.9999987
+status|0.2853988
+cancelled|50000|199997
+paid|50000|199999
+pending|80744|230744
+shipped|50000|199998
+16 MB|7592 kB|5080 kB

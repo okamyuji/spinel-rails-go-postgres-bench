@@ -1,0 +1,410 @@
+{
+  "id": 7,
+  "name": "Product 7",
+  "price_cents": 359
+}
+{
+  "customer": {
+    "id": 2047,
+    "name": "Customer 2047",
+    "region": "south"
+  },
+  "id": 1234,
+  "items": [
+    {
+      "id": 1234,
+      "product_name": "Product 352",
+      "quantity": 1,
+      "unit_price_cents": 1334
+    },
+    {
+      "id": 201234,
+      "product_name": "Product 449",
+      "quantity": 2,
+      "unit_price_cents": 2568
+    },
+    {
+      "id": 401234,
+      "product_name": "Product 546",
+      "quantity": 3,
+      "unit_price_cents": 3802
+    }
+  ],
+  "ordered_on": "2026-09-02",
+  "status": "shipped",
+  "total_cents": 17042
+}
+[
+  {
+    "customer_name": "Customer 4482",
+    "id": 199599,
+    "ordered_on": "2026-10-07",
+    "status": "paid",
+    "total_cents": 75787
+  },
+  {
+    "customer_name": "Customer 2806",
+    "id": 199595,
+    "ordered_on": "2026-10-03",
+    "status": "paid",
+    "total_cents": 75735
+  },
+  {
+    "customer_name": "Customer 1130",
+    "id": 199591,
+    "ordered_on": "2026-09-29",
+    "status": "paid",
+    "total_cents": 75683
+  },
+  {
+    "customer_name": "Customer 9454",
+    "id": 199587,
+    "ordered_on": "2026-09-25",
+    "status": "paid",
+    "total_cents": 75631
+  },
+  {
+    "customer_name": "Customer 7778",
+    "id": 199583,
+    "ordered_on": "2026-09-21",
+    "status": "paid",
+    "total_cents": 75579
+  },
+  {
+    "customer_name": "Customer 6102",
+    "id": 199579,
+    "ordered_on": "2026-09-17",
+    "status": "paid",
+    "total_cents": 75527
+  },
+  {
+    "customer_name": "Customer 4426",
+    "id": 199575,
+    "ordered_on": "2026-09-13",
+    "status": "paid",
+    "total_cents": 75475
+  },
+  {
+    "customer_name": "Customer 2750",
+    "id": 199571,
+    "ordered_on": "2026-09-09",
+    "status": "paid",
+    "total_cents": 75423
+  },
+  {
+    "customer_name": "Customer 1074",
+    "id": 199567,
+    "ordered_on": "2026-09-05",
+    "status": "paid",
+    "total_cents": 75371
+  },
+  {
+    "customer_name": "Customer 9398",
+    "id": 199563,
+    "ordered_on": "2026-09-01",
+    "status": "paid",
+    "total_cents": 75319
+  },
+  {
+    "customer_name": "Customer 7722",
+    "id": 199559,
+    "ordered_on": "2026-08-28",
+    "status": "paid",
+    "total_cents": 75267
+  },
+  {
+    "customer_name": "Customer 6046",
+    "id": 199555,
+    "ordered_on": "2026-08-24",
+    "status": "paid",
+    "total_cents": 75215
+  },
+  {
+    "customer_name": "Customer 4370",
+    "id": 199551,
+    "ordered_on": "2026-08-20",
+    "status": "paid",
+    "total_cents": 75163
+  },
+  {
+    "customer_name": "Customer 2694",
+    "id": 199547,
+    "ordered_on": "2026-08-16",
+    "status": "paid",
+    "total_cents": 75111
+  },
+  {
+    "customer_name": "Customer 1018",
+    "id": 199543,
+    "ordered_on": "2026-08-12",
+    "status": "paid",
+    "total_cents": 75059
+  },
+  {
+    "customer_name": "Customer 9342",
+    "id": 199539,
+    "ordered_on": "2026-08-08",
+    "status": "paid",
+    "total_cents": 75007
+  },
+  {
+    "customer_name": "Customer 7666",
+    "id": 199535,
+    "ordered_on": "2026-08-04",
+    "status": "paid",
+    "total_cents": 74955
+  },
+  {
+    "customer_name": "Customer 5990",
+    "id": 199531,
+    "ordered_on": "2026-07-31",
+    "status": "paid",
+    "total_cents": 74903
+  },
+  {
+    "customer_name": "Customer 4314",
+    "id": 199527,
+    "ordered_on": "2026-07-27",
+    "status": "paid",
+    "total_cents": 74851
+  },
+  {
+    "customer_name": "Customer 2638",
+    "id": 199523,
+    "ordered_on": "2026-07-23",
+    "status": "paid",
+    "total_cents": 74799
+  },
+  {
+    "customer_name": "Customer 962",
+    "id": 199519,
+    "ordered_on": "2026-07-19",
+    "status": "paid",
+    "total_cents": 74747
+  },
+  {
+    "customer_name": "Customer 9286",
+    "id": 199515,
+    "ordered_on": "2026-07-15",
+    "status": "paid",
+    "total_cents": 74695
+  },
+  {
+    "customer_name": "Customer 7610",
+    "id": 199511,
+    "ordered_on": "2026-07-11",
+    "status": "paid",
+    "total_cents": 74643
+  },
+  {
+    "customer_name": "Customer 5934",
+    "id": 199507,
+    "ordered_on": "2026-07-07",
+    "status": "paid",
+    "total_cents": 74591
+  },
+  {
+    "customer_name": "Customer 4258",
+    "id": 199503,
+    "ordered_on": "2026-07-03",
+    "status": "paid",
+    "total_cents": 74539
+  },
+  {
+    "customer_name": "Customer 2582",
+    "id": 199499,
+    "ordered_on": "2026-06-29",
+    "status": "paid",
+    "total_cents": 74487
+  },
+  {
+    "customer_name": "Customer 906",
+    "id": 199495,
+    "ordered_on": "2026-06-25",
+    "status": "paid",
+    "total_cents": 74435
+  },
+  {
+    "customer_name": "Customer 9230",
+    "id": 199491,
+    "ordered_on": "2026-06-21",
+    "status": "paid",
+    "total_cents": 74383
+  },
+  {
+    "customer_name": "Customer 7554",
+    "id": 199487,
+    "ordered_on": "2026-06-17",
+    "status": "paid",
+    "total_cents": 74331
+  },
+  {
+    "customer_name": "Customer 5878",
+    "id": 199483,
+    "ordered_on": "2026-06-13",
+    "status": "paid",
+    "total_cents": 74279
+  },
+  {
+    "customer_name": "Customer 4202",
+    "id": 199479,
+    "ordered_on": "2026-06-09",
+    "status": "paid",
+    "total_cents": 74227
+  },
+  {
+    "customer_name": "Customer 2526",
+    "id": 199475,
+    "ordered_on": "2026-06-05",
+    "status": "paid",
+    "total_cents": 74175
+  },
+  {
+    "customer_name": "Customer 850",
+    "id": 199471,
+    "ordered_on": "2026-06-01",
+    "status": "paid",
+    "total_cents": 74123
+  },
+  {
+    "customer_name": "Customer 9174",
+    "id": 199467,
+    "ordered_on": "2026-05-28",
+    "status": "paid",
+    "total_cents": 74071
+  },
+  {
+    "customer_name": "Customer 7498",
+    "id": 199463,
+    "ordered_on": "2026-05-24",
+    "status": "paid",
+    "total_cents": 74019
+  },
+  {
+    "customer_name": "Customer 5822",
+    "id": 199459,
+    "ordered_on": "2026-05-20",
+    "status": "paid",
+    "total_cents": 73967
+  },
+  {
+    "customer_name": "Customer 4146",
+    "id": 199455,
+    "ordered_on": "2026-05-16",
+    "status": "paid",
+    "total_cents": 73915
+  },
+  {
+    "customer_name": "Customer 2470",
+    "id": 199451,
+    "ordered_on": "2026-05-12",
+    "status": "paid",
+    "total_cents": 73863
+  },
+  {
+    "customer_name": "Customer 794",
+    "id": 199447,
+    "ordered_on": "2026-05-08",
+    "status": "paid",
+    "total_cents": 73811
+  },
+  {
+    "customer_name": "Customer 9118",
+    "id": 199443,
+    "ordered_on": "2026-05-04",
+    "status": "paid",
+    "total_cents": 73759
+  },
+  {
+    "customer_name": "Customer 7442",
+    "id": 199439,
+    "ordered_on": "2026-04-30",
+    "status": "paid",
+    "total_cents": 73707
+  },
+  {
+    "customer_name": "Customer 5766",
+    "id": 199435,
+    "ordered_on": "2026-04-26",
+    "status": "paid",
+    "total_cents": 73655
+  },
+  {
+    "customer_name": "Customer 4090",
+    "id": 199431,
+    "ordered_on": "2026-04-22",
+    "status": "paid",
+    "total_cents": 73603
+  },
+  {
+    "customer_name": "Customer 2414",
+    "id": 199427,
+    "ordered_on": "2026-04-18",
+    "status": "paid",
+    "total_cents": 73551
+  },
+  {
+    "customer_name": "Customer 738",
+    "id": 199423,
+    "ordered_on": "2026-04-14",
+    "status": "paid",
+    "total_cents": 73499
+  },
+  {
+    "customer_name": "Customer 9062",
+    "id": 199419,
+    "ordered_on": "2026-04-10",
+    "status": "paid",
+    "total_cents": 73447
+  },
+  {
+    "customer_name": "Customer 7386",
+    "id": 199415,
+    "ordered_on": "2026-04-06",
+    "status": "paid",
+    "total_cents": 73395
+  },
+  {
+    "customer_name": "Customer 5710",
+    "id": 199411,
+    "ordered_on": "2026-04-02",
+    "status": "paid",
+    "total_cents": 73343
+  },
+  {
+    "customer_name": "Customer 4034",
+    "id": 199407,
+    "ordered_on": "2026-03-29",
+    "status": "paid",
+    "total_cents": 73291
+  },
+  {
+    "customer_name": "Customer 2358",
+    "id": 199403,
+    "ordered_on": "2026-03-25",
+    "status": "paid",
+    "total_cents": 73239
+  }
+]
+[
+  {
+    "orders": 1212,
+    "status": "cancelled",
+    "total_cents": 55471572
+  },
+  {
+    "orders": 1212,
+    "status": "paid",
+    "total_cents": 55471572
+  },
+  {
+    "orders": 909,
+    "status": "pending",
+    "total_cents": 41583744
+  },
+  {
+    "orders": 909,
+    "status": "shipped",
+    "total_cents": 41623614
+  }
+]

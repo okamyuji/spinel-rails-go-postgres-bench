@@ -1,0 +1,37 @@
+# random_page_cost=1.1 に変えた直後の確認（作りたてのDB）
+go 混在 24629.7 p99=2.964 増えた注文 24704
+go 混在 24723.2 p99=2.999 増えた注文 49593
+go 一覧（増えた状態のまま） 25577.0 p99=2.914
+   1   ->  Index Only Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..1810.55 rows=61
+   1   ->  Index Only Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..1824.11 rows=62
+   1   ->  Index Only Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..1826.80 rows=62
+   1   ->  Index Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..3658.57 rows=61635 w
+   1   ->  Index Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..3672.30 rows=62282 w
+   1   ->  Index Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..3674.99 rows=62373 w
+spinel 混在 6730.1 p99=602.961 増えた注文 56378
+spinel 混在 7183.7 p99=10.533 増えた注文 63509
+spinel 一覧（増えた状態のまま） 7404.7 p99=15.241
+   1   ->  Index Only Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..1275.46 rows=52
+   1   ->  Index Only Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..1275.60 rows=52
+   1   ->  Index Only Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..2449.28 rows=10
+   1   ->  Index Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..3471.53 rows=52418 w
+   1   ->  Index Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..3471.67 rows=52426 w
+   1   ->  Index Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..4681.10 rows=105683 
+rails 混在 4315.8 p99=129.016 増えた注文 67740
+rails 混在 4420.1 p99=18.158 増えた注文 72220
+rails 一覧（増えた状態のまま） 3975.4 p99=10.855
+   1   ->  Index Only Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..1392.74 rows=54
+   1   ->  Index Only Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..1392.90 rows=54
+   1   ->  Index Only Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..2608.97 rows=10
+   1   ->  Index Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..3589.90 rows=54229 w
+   1   ->  Index Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..3590.06 rows=54238 w
+   1   ->  Index Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..4841.72 rows=109335 
+go 混在 22303.2 p99=4.623 増えた注文 94674
+go 混在 22516.8 p99=5.078 増えた注文 117603
+go 一覧（増えた状態のまま） 25316.4 p99=2.583
+   1   ->  Index Only Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..1780.15 rows=53
+   1   ->  Index Only Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..1793.59 rows=54
+   1   ->  Index Only Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..4015.55 rows=15
+   1   ->  Index Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..3912.85 rows=53831 w
+   1   ->  Index Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..3926.71 rows=54467 w
+   1   ->  Index Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..6219.94 rows=154777 

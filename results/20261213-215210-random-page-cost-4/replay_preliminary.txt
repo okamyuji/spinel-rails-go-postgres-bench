@@ -1,0 +1,6 @@
+1 rails list 4006.4 p99=12.023
+1 go list 25968.0 p99=2.394
+2 rails list 3883.4 p99=13.324
+2 go list 26580.8 p99=2.126
+3 rails list 3972.4 p99=12.343
+3 go list 25995.8 p99=2.402

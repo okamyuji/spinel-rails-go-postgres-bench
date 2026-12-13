@@ -1,0 +1,18 @@
+[1] Puma starting in cluster mode...
+[1] * Puma version: 8.2.0 ("Windows 96")
+[1] * Ruby version: ruby 4.0.10 (2026-11-19 revision a704b7cd95) +YJIT +PRISM [aarch64-linux]
+[1] *  Min threads: 5
+[1] *  Max threads: 5
+[1] *  Environment: production
+[1] *   Master PID: 1
+[1] *      Workers: 2
+[1] *     Restarts: (✔) hot (✖) phased (✖) refork
+[1] * Preloading application
+[1] * Listening on http://0.0.0.0:3000
+[1] Use Ctrl-C to stop
+[1] - Worker 0 (PID: 10) booted in 0.01s, phase: 0
+[1] - Worker 1 (PID: 13) booted in 0.01s, phase: 0
+[71e523dc-0063-4f06-ba76-761232d1ff66]   
+[71e523dc-0063-4f06-ba76-761232d1ff66] ActiveRecord::RecordNotFound (Couldn't find Order with 'id'="99999999"):
+[71e523dc-0063-4f06-ba76-761232d1ff66]   
+[71e523dc-0063-4f06-ba76-761232d1ff66] app/controllers/orders_controller.rb:13:in 'OrdersController#show'

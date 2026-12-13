@@ -1,0 +1,2 @@
+shop (spinel) listening on http://0.0.0.0:3000, pid 1
+  one green thread per connection; OS workers: 2 (SPINEL_WORKERS); processes: 1

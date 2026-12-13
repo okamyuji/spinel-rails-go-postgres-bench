@@ -1,0 +1,28 @@
+== auto #1 初期状態 27307.6 p99=2.172
+混在負荷の直後 増えた注文=49446 25438.3 p99=2.532
+  ->  Index Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..11528.42 rows=59918 width=70) (actual time=0.025..0.038 rows=150 loops=1)
+Execution Time: 0.049 ms
+ANALYZE後 25307.4 p99=2.462
+  ->  Index Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..10513.80 rows=49074 width=70) (actual time=0.025..0.037 rows=150 loops=1)
+Execution Time: 0.050 ms
+== auto #2 初期状態 27483.3 p99=2.175
+混在負荷の直後 増えた注文=49393 25940.0 p99=2.304
+  ->  Index Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..10648.00 rows=51291 width=70) (actual time=0.026..0.039 rows=150 loops=1)
+Execution Time: 0.052 ms
+ANALYZE後 26146.2 p99=2.232
+  ->  Index Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..10567.14 rows=50286 width=70) (actual time=0.025..0.039 rows=150 loops=1)
+Execution Time: 0.052 ms
+== force_custom_plan #1 初期状態 26357.2 p99=2.169
+混在負荷の直後 増えた注文=47274 25428.3 p99=2.278
+  ->  Index Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..11430.41 rows=60453 width=70) (actual time=0.027..0.040 rows=150 loops=1)
+Execution Time: 0.054 ms
+ANALYZE後 25408.2 p99=2.226
+  ->  Index Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..10614.60 rows=51606 width=70) (actual time=0.025..0.037 rows=150 loops=1)
+Execution Time: 0.051 ms
+== force_custom_plan #2 初期状態 26951.7 p99=2.064
+混在負荷の直後 増えた注文=47675 25618.0 p99=2.326
+  ->  Index Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..10575.19 rows=50452 width=70) (actual time=0.025..0.038 rows=150 loops=1)
+Execution Time: 0.051 ms
+ANALYZE後 25631.3 p99=2.285
+  ->  Index Scan Backward using index_orders_on_status_and_id on orders  (cost=0.42..10539.02 rows=50550 width=70) (actual time=0.025..0.037 rows=150 loops=1)
+Execution Time: 0.051 ms

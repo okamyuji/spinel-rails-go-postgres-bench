@@ -15,7 +15,7 @@ load(){ docker exec -e SC=$1 r-load wrk -t2 -c32 -d$2s --timeout 10s -s /load.lu
 app(){ docker rm -f r-app >/dev/null 2>&1 || true; case $1 in rails) E=(-e WEB_CONCURRENCY=2 -e RAILS_MAX_THREADS=5 -e RAILS_LOG_LEVEL=warn);; spinel) E=(-e DATABASE_POOL_SIZE=10 -e RAILS_ENV=production -e BINDING=0.0.0.0);; go) E=(-e GOMAXPROCS=2);; esac
  p -c "drop database if exists shop with (force)" -c "create database shop template tpl strategy file_copy" -c "alter database shop set random_page_cost=$2"
  docker run -d --name r-app --network bnet --cpuset-cpus 0-1 --memory 1g -e PORT=3000 -e SECRET_KEY_BASE=$(openssl rand -hex 32) -e DATABASE_URL="postgres://postgres:$PW@r-pg:5432/shop" "${E[@]}" b-$1 >/dev/null
- docker exec r-load sh -c 'for i in $(seq 1 600); do curl -sf -m 1 -o /dev/null http://r-app:3000/products/1 && exit 0; sleep 0.05; done; exit 1' || { echo "$1 が起動しません" >&2; exit 1; }; }
+ docker exec r-load sh -c 'for i in $(seq 1 600); do curl -sf -m 1 -o /dev/null http://r-app:3000/products/1 && exit 0; sleep 0.05; done; exit 1' || { echo "$1 が起動しません" >&2; docker logs --tail 20 r-app >&2; exit 1; }; }
 echo -e "round\tapp\trandom_page_cost\tscenario\trps\tp99\terrors"
 for R in 1 2 3; do for A in rails spinel go; do for C in 4 1.1; do
  app $A $C; load mixed 10 >/dev/null; V=$(load mixed 10) || exit 1; echo -e "$R\t$A\t$C\tmixed\t$V"

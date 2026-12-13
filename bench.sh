@@ -18,6 +18,7 @@ for ORDER in "rails spinel go" "spinel go rails" "go rails spinel" "go spinel ra
   for S in product:32 detail:32 list:32 create:32 report:32 mixed:32 mixed:2; do SC=${S%:*}; C=${S#*:}; clean
     load $SC $C 3 >/dev/null; settle; q "select pg_stat_statements_reset()" >/dev/null
     a=$(cpu b-app); p=$(cpu b-pg); l=$(cpu b-load); t0=$(perl -MTime::HiRes=time -e 'print time'); RES=$(load $SC $C 10 | awk '/^RES/{print $2"\t"$3"\t"$4"\t"$5"\t"$6"\t"$7; n=$2}')
+    [ -n "$RES" ] || { echo "$A $SC の計測に失敗しました" >&2; exit 1; }
     a2=$(cpu b-app); p2=$(cpu b-pg); l2=$(cpu b-load); t1=$(perl -MTime::HiRes=time -e 'print time')
     C2=$(cal); calls=$(q "select sum(calls) from pg_stat_statements where query !~ 'pg_stat'")
     U=$(perl -e 'my($a,$b,$c,$d,$e,$f,$t0,$t1,$q,$n)=@ARGV;my $t=($t1-$t0)*1e6;printf "%.2f\t%.2f\t%.2f\t%.1f",($b-$a)/$t,($d-$c)/$t,($f-$e)/$t,$q/$n' $a $a2 $p $p2 $l $l2 $t0 $t1 $calls $(echo "$RES" | cut -f1))

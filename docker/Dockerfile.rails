@@ -1,8 +1,8 @@
-FROM ruby:4.0-slim-trixie
+FROM ruby:4.0-slim-trixie@sha256:ccc3afdcf3fdf474e7faea6b82ee071e5744c1c045bbf126cc9ecd407f8ce0df
 RUN apt-get update -qq && apt-get install -y --no-install-recommends build-essential libpq-dev libyaml-dev libjemalloc2 && rm -rf /var/lib/apt/lists/*
 WORKDIR /a
-ENV RAILS_ENV=production BUNDLE_WITHOUT=development:test SECRET_KEY_BASE_DUMMY=1 RUBY_YJIT_ENABLE=1
-COPY rails/Gemfile ./
+ENV RAILS_ENV=production BUNDLE_WITHOUT=development:test BUNDLE_FROZEN=1 RUBY_YJIT_ENABLE=1
+COPY rails/Gemfile rails/Gemfile.lock ./
 RUN bundle install
 COPY rails/ .
 RUN ln -s /usr/lib/*/libjemalloc.so.2 /usr/local/lib/libjemalloc.so

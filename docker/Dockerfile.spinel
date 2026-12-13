@@ -1,11 +1,11 @@
-FROM debian:trixie-slim AS b
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS b
 RUN apt-get update -qq && apt-get install -y --no-install-recommends clang gcc make git ca-certificates curl pkg-config libjemalloc-dev libsqlite3-dev libssl-dev ruby && rm -rf /var/lib/apt/lists/*
 COPY .build/spinel /sp
 RUN cd /sp && make deps && make -j6 && ls bin
 ENV PATH=/sp/bin:$PATH CC=clang
 COPY .build/app /o
 RUN cd /o && rm -rf build && spin build && ls -la build/bin
-FROM debian:trixie-slim
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 RUN apt-get update -qq && apt-get install -y --no-install-recommends libjemalloc2 libsqlite3-0 libssl3t64 && rm -rf /var/lib/apt/lists/*
 COPY --from=b /o /o
 WORKDIR /o

@@ -9,9 +9,10 @@
 | `docker/` | 各実装と負荷生成ツール（wrk）のDockerfile |
 | `setup.sh` | 固定したコミットからイメージをビルドし、PostgreSQLにデータを入れる |
 | `up.sh` | 指定した実装（`rails`、`spinel`、`go`）を1つ起動する |
-| `parity.sh` | 応答を比べるためにJSONを取り出す |
+| `parity.sh` | 応答を比べるためにJSONを取り出す（3実装の出力が同じなら一致） |
 | `bench.sh`、`load.lua` | 負荷をかけて結果を`results/`に書く |
 | `startup.sh`、`plan_mode.sh` | 起動時間、`plan_cache_mode`の影響を測る |
+| `random_page_cost.sh` | `random_page_cost`の影響を実装ごとに作りたてのDBで測る |
 | `cal.sh` | CPUの速さを確かめる固定の計算。`bench.sh`が各回の前後に実行する |
 | `agg.py`、`charts.py` | 結果の集計とグラフの作成 |
 | `results/20261213-224955/` | 比較に使う計測結果 |
@@ -19,17 +20,20 @@
 
 ## 使い方
 
-CPUを8コア以上割り当てたDocker、cargo、gitが必要です。
+CPUを8コア以上割り当てたDocker、cargo、git、openssl、perl、python3、uvが必要です。グラフの日本語にはmacOSのHiragino Sansを使います。
+
+スクリプトは`b-app`、`b-pg`、`b-load`という名前のDockerコンテナを作り直します。同じ名前のコンテナは削除されるので注意してください。
 
 ```sh
 ./setup.sh
 ./up.sh rails && docker run --rm -i --network bnet b-wrk bash -s < parity.sh
 ./bench.sh
+./startup.sh > results/<日時>/startup.tsv
 python3 agg.py results/<日時>/results.tsv
 uv run --with matplotlib charts.py results/<日時> <出力先>
 ```
 
-起動時間は`bench.sh`のあとに`startup.sh`で測ります。
+3実装の応答は計測で使う正常な入力でだけ一致します。範囲外のページ番号や型の違う値を送ったときの応答は実装ごとに違います。
 
 ## ライセンス
 

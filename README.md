@@ -7,7 +7,7 @@
 | `rails/` | Rails版のAPI。RoundHouse+Spinel版もこのソースから作る |
 | `go/` | Go版のAPI（net/httpとpgx） |
 | `docker/` | 各実装と負荷生成ツール（wrk）のDockerfile |
-| `setup.sh` | 固定したコミットからイメージをビルドし、PostgreSQLにデータを入れる |
+| `setup.sh` | RoundHouseとSpinelを固定したコミットで取得してイメージをビルドし、PostgreSQLにデータを入れる。PostgreSQLドライバのspinel-pgだけはタグ`v0.2.0`で取得する |
 | `up.sh` | 指定した実装（`rails`、`spinel`、`go`）を1つ起動する |
 | `parity.sh` | 応答を比べるためにJSONを取り出す（3実装の出力が同じなら一致） |
 | `bench.sh`、`load.lua` | 負荷をかけて結果を`results/`に書く |
@@ -22,7 +22,7 @@
 
 CPUを8コア以上割り当てたDocker、cargo、git、openssl、perl、python3、uvが必要です。グラフの日本語にはmacOSのHiragino Sansを使います。
 
-スクリプトは`b-app`、`b-pg`、`b-load`という名前のDockerコンテナを作り直します。同じ名前のコンテナは削除されるので注意してください。
+スクリプトは`b-app`、`b-pg`、`b-load`、`r-app`、`r-pg`、`r-load`という名前のDockerコンテナを作り直します。同じ名前のコンテナは削除されるので注意してください。
 
 ```sh
 ./setup.sh

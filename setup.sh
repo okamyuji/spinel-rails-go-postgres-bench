@@ -17,7 +17,7 @@ docker build -t b-spinel -f docker/Dockerfile.spinel .
 [ -s .pw ] || { openssl rand -hex 12 > .pw; chmod 600 .pw; }
 [ "${1:-}" = images ] && exit 0
 docker network inspect bnet >/dev/null 2>&1 || docker network create bnet
-docker rm -f b-pg >/dev/null 2>&1 || true
+docker rm -fv b-pg >/dev/null 2>&1 || true
 docker run -d --name b-pg --network bnet --cpuset-cpus 2-5 --shm-size 512m -e POSTGRES_PASSWORD="$(cat .pw)" -e POSTGRES_DB=shop postgres:17@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9 \
   -c shared_buffers=1GB -c max_connections=50 -c max_wal_size=4GB -c random_page_cost=1.1 -c shared_preload_libraries=pg_stat_statements
 ready(){ docker exec b-pg psql -h 127.0.0.1 -U postgres -d shop -c 'select 1' >/dev/null 2>&1; }

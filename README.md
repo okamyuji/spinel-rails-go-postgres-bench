@@ -8,15 +8,16 @@
 | `go/` | Go版のAPI（net/httpとpgx） |
 | `docker/` | 各実装と負荷生成ツール（wrk）のDockerfile |
 | `setup.sh` | RoundHouseとSpinelを固定したコミットで取得してイメージをビルドし、PostgreSQLにデータを入れる。PostgreSQLドライバのspinel-pgだけはタグ`v0.2.0`で取得する |
-| `up.sh` | 指定した構成（`rails`、`spinel`、`spinel-bind`、`spinel-bind-gc`、`go`）を1つ起動する。`spinel-bind`はSQLの値を`$1`で渡すように直した版、`spinel-bind-gc`はさらにGCのしきい値を16MBにした構成 |
+| `up.sh` | 指定した構成（`rails`、`spinel`、`spinel-gc`、`spinel-bind`、`spinel-bind-gc`、`go`）を1つ起動する。`spinel-gc`はGCのしきい値だけを16MBにした構成、`spinel-bind`はSQLの値を`$1`で渡すように直した版、`spinel-bind-gc`は両方を入れた構成 |
 | `parity.sh` | 応答を比べるためにJSONを取り出す（3実装の出力が同じなら一致） |
-| `bench.sh`、`load.lua` | 負荷をかけて結果を`results/`に書く |
+| `bench.sh`、`load.lua` | 負荷をかけて結果を`results/`に書く。`./bench.sh spinel spinel-gc`のように構成を選べる |
 | `startup.sh`、`plan_mode.sh` | 起動時間、`plan_cache_mode`の影響を測る |
 | `random_page_cost.sh` | `random_page_cost`の影響を実装ごとに作りたてのDBで測る |
 | `cal.sh` | CPUの速さを確かめる固定の計算。`bench.sh`が各回の前後に実行する |
 | `agg.py`、`charts.py` | 結果の集計とグラフの作成 |
 | `breakdown/` | SQLの渡し方を直したバイナリを作り、SpinelとGoの処理件数の差の内訳を測る |
 | `results/20261214-180953/` | 5つの構成の比較に使う計測結果 |
+| `results/20261214-191828-gc-only/` | 変換しただけのバイナリと、GCのしきい値だけを変えた構成の比較 |
 | `results/20261213-224955/` | 修正前の3実装の計測結果。`random_page_cost`、ワーカー数、SQLの回数の記録もここにある |
 | `results/`の`-breakdown`で終わるディレクトリ | `breakdown/run.sh`の結果 |
 | `results/`のほかのディレクトリ | 測り直す前の計測結果と、その問題の説明 |

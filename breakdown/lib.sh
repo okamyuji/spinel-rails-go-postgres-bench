@@ -1,4 +1,5 @@
 # 各スクリプトから読み込む。カレントディレクトリは breakdown/
+set -o pipefail
 PW=$(cat ../.pw)
 q(){ docker exec b-pg psql -U postgres -d shop -qAtc "$1"; }
 clean(){ q "DELETE FROM order_items WHERE order_id>200000"; q "DELETE FROM orders WHERE id>200000"; q "VACUUM ANALYZE"; q "CHECKPOINT"; }

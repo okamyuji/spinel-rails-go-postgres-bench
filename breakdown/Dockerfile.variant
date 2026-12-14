@@ -7,7 +7,7 @@ COPY bind_params.py /bind_params.py
 RUN cd /o && case $VARIANT in \
   base) ;; \
   unnamed) sed -i 's/h = conn.open_stmt(sql, true)/h = conn.open_stmt(sql, false)/' runtime/db.rb ;; \
-  bind) python3 -I /bind_params.py ;; \
+  bind) python3 -I /bind_params.py /o ;; \
   *) echo "unknown VARIANT: $VARIANT" >&2; exit 1 ;; \
   esac && rm -rf build && spin build $FLAGS
 # 実行用の段は docker/Dockerfile.spinel と同じにする。違うと起動時間を比べられない

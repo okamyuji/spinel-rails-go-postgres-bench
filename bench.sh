@@ -11,7 +11,14 @@ docker rm -f b-load >/dev/null 2>&1; docker run -d --name b-load --network bnet 
 BASE=$(for _ in 1 2 3 4 5 6 7 8 9 10; do cal; done | sort -n | head -1)
 [ -f $OUT ] || echo -e "round\tapp\tscenario\tconns\treqs\trps\tp50\tp95\tp99\terrors\tapp_cpu\tpg_cpu\tload_cpu\tsql_per_req\tcal_before\tcal_after" > $OUT
 R=0
-for ORDER in "rails spinel spinel-bind spinel-bind-gc go" "spinel-bind go rails spinel-bind-gc spinel" "go spinel-bind-gc spinel rails spinel-bind" "spinel rails go spinel-bind spinel-bind-gc" "spinel-bind-gc spinel-bind go spinel rails"; do R=$((R+1)); for A in $ORDER; do
+# 引数で構成を選べる。例 ./bench.sh spinel spinel-gc
+if [ $# -gt 0 ]; then
+  REV=$(printf '%s\n' "$@" | perl -e 'print join " ", reverse map {chomp; $_} <>')
+  ORDERS=("$*" "$REV" "$*" "$REV" "$*")
+else
+  ORDERS=("rails spinel spinel-bind spinel-bind-gc go" "spinel-bind go rails spinel-bind-gc spinel" "go spinel-bind-gc spinel rails spinel-bind" "spinel rails go spinel-bind spinel-bind-gc" "spinel-bind-gc spinel-bind go spinel rails")
+fi
+for ORDER in "${ORDERS[@]}"; do R=$((R+1)); for A in $ORDER; do
   clean; ./up.sh $A || exit 1
   echo -e "$R\t$A\tidle\t$(docker exec b-app cat /sys/fs/cgroup/memory.current)\t$(docker exec b-app cat /sys/fs/cgroup/memory.stat | awk '/^anon /{print $2}')" >> $D/mem.tsv
   load mixed 32 20 >/dev/null

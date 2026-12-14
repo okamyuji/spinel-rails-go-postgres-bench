@@ -1,6 +1,7 @@
 # PostgreSQL向けの読み出しで、値をSQLに埋め込まず$nで渡すように生成コードを書き換える
-import re,glob
-p='/o/runtime/db.rb'; s=open(p).read()
+import re,glob,sys
+root=sys.argv[1]
+p=root+'/runtime/db.rb'; s=open(p).read()
 old="""  def self.prepare_marked(marked)
     prepare_plain(ActiveRecord::Relation.inline_sql(marked))
   end
@@ -39,7 +40,7 @@ new='''  def self.prepare_marked(marked)
 '''
 open(p,'w').write(s.replace(old,new))
 t=0
-for f in glob.glob('/o/app/models/*.rb'):
+for f in glob.glob(root+'/app/models/*.rb'):
     s=open(f).read(); out=[]
     for l in s.split('\n'):
         if 'Db.prepare("SELECT' in l: l,k=re.subn(r'Db\.escape_int\((@?\w+)\)',r'"\\x01" + Db.escape_int(\1) + "\\x02"',l); t+=k

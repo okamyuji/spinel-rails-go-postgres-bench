@@ -1,0 +1,18 @@
+# b-spinel-build は docker/Dockerfile.spinel のビルド段階
+FROM b-spinel-build AS v
+ARG VARIANT
+ARG FLAGS=
+RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends python3 >/dev/null
+COPY bind_params.py /bind_params.py
+RUN cd /o && case $VARIANT in \
+  base) ;; \
+  unnamed) sed -i 's/h = conn.open_stmt(sql, true)/h = conn.open_stmt(sql, false)/' runtime/db.rb ;; \
+  bind) python3 -I /bind_params.py ;; \
+  *) echo "unknown VARIANT: $VARIANT" >&2; exit 1 ;; \
+  esac && rm -rf build && spin build $FLAGS
+# 実行用の段は docker/Dockerfile.spinel と同じにする。違うと起動時間を比べられない
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+RUN apt-get update -qq && apt-get install -y --no-install-recommends libjemalloc2 libsqlite3-0 libssl3t64 && rm -rf /var/lib/apt/lists/*
+COPY --from=v /o /o
+WORKDIR /o
+CMD ["sh","-c","exec ./build/bin/*"]

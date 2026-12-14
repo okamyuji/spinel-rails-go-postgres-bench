@@ -75,6 +75,7 @@ class RailsProfile(unittest.TestCase):
         cases = {
             "gc_alloc": ["rb_gc_start", "sweep", "mark_children", "newobj_of", "obj_free", "heap_page", "malloc", "ruby_xfree"],
             "vm": ["vm_exec", "rb_vm_call", "rb_call_ec", "callable_entry", "invoke_block", "rb_yield", "push_cfp", "yjit_entry", "iseq_check"],
+            "ruby_c_runtime": ["rb_hash_aref", "rb_ec_error", "xvm_f"],
         }
         for want, symbols in cases.items():
             for s in symbols:
@@ -132,26 +133,32 @@ Db.exec("DELETE FROM t WHERE id = " + Db.escape_int(@id))
         _, db, _ = self.patch(self.DB, self.MODEL)
         # lift_bindsは [?つきのSQL, 値を埋めたSQL, 種類, 値, 種類, 値, ...] を返す
         stub = """
-module ActiveRecord; module Relation; def self.lift_binds(m) = m; end; end
+module ActiveRecord; module Relation; def self.lift_binds(m); m; end; end; end
 class Conn
-  def qc_lookup(_) = 0
-  def open_stmt(sql, _) = (puts sql; 7)
-  def stmt(_) = self
-  def bind(i, v) = puts("#{i}=#{v}")
+  def qc_lookup(key); puts "lookup #{key}"; key == "cached" ? 3 : 0; end
+  def open_stmt(sql, named); puts "open #{sql} #{named}"; 7; end
+  def stmt(h); puts "stmt #{h}"; self; end
+  def bind(i, v); puts "#{i}=#{v}"; end
 end
 module Db
-  def self.current_conn = Conn.new
-  def self.record_query(_) = nil
-  def self.prepare_plain(sql) = puts("plain #{sql}")
+  def self.current_conn; Conn.new; end
+  def self.record_query(sql); puts "record #{sql}"; end
+  def self.prepare_plain(sql); puts "plain #{sql}"; 9; end
 end
-Db.prepare_marked(["a = ? AND b = ?", "a = 5 AND b = 'x'", "i", "5", "s", "x"])
-Db.prepare_marked(["c = '?' AND a = ?", "c = '?' AND a = 5", "i", "5"])
-Db.prepare_marked(["SELECT 1", "SELECT 1"])
-puts Db.mark_int_array([3, 4]).inspect
+puts Db.prepare_marked(["a = ? AND b = ?", "a = 5 AND b = 'x'", "i", "5", "s", "x"])
+puts Db.prepare_marked(["a = ?", "cached", "i", "5"])
+puts Db.prepare_marked(["c = '?' AND a = ?", "c = '?' AND a = 5", "i", "5"])
+puts Db.prepare_marked(["SELECT 1", "SELECT 1"])
+puts Db.mark_int_array([3, 4]).bytes.join(" ")
 """
         r = subprocess.run(["ruby", "-e", db + stub], capture_output=True, text=True)
         self.assertEqual(r.stdout.splitlines(), [
-            "a = $1 AND b = $2", "1=5", "2=x", "plain c = '?' AND a = 5", "plain SELECT 1", "\"\\u0001'{3,4}'\\u0002\""], r.stderr)
+            "lookup a = 5 AND b = 'x'", "record a = $1 AND b = $2", "open a = $1 AND b = $2 true", "stmt 7", "1=5", "2=x", "7",
+            "lookup cached", "3",
+            "plain c = '?' AND a = 5", "9",
+            "plain SELECT 1", "9",
+            " ".join(str(b) for b in b"\x01'{3,4}'\x02"),
+        ], r.stderr)
 
 
 if __name__ == "__main__":

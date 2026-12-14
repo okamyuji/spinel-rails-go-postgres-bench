@@ -4,7 +4,7 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 plt.rcParams["font.family"] = ["Hiragino Sans"]; plt.rcParams["font.size"] = 11
 D, OUT = sys.argv[1:3]
-APPS = [("rails", "Rails", "#eb6834"), ("spinel", "バイナリ\n（改善前）", "#a9cbf0"), ("spinel-bind", "SQLを修正", "#6ba3e4"), ("spinel-bind-gc", "SQLを修正\n+GCを調整", "#2a78d6"), ("go", "Go", "#1baf7a")]
+APPS = [("rails", "Rails", "#eb6834"), ("spinel", "バイナリ\n（改善前）", "#a9cbf0"), ("spinel-gc", "GCを調整", "#86b7ea"), ("spinel-bind", "SQLを修正", "#6ba3e4"), ("spinel-bind-gc", "SQLを修正\n+GCを調整", "#2a78d6"), ("go", "Go", "#1baf7a")]
 rows = collections.defaultdict(list)
 for r in csv.DictReader(open(f"{D}/results.tsv"), delimiter="\t"): rows[r["scenario"], r["conns"], r["app"]].append(r)
 med = lambda sc, app, k, c="32": st.median(float(r[k]) for r in rows[sc, c, app])
@@ -34,7 +34,7 @@ fig("report", [("集計 1秒あたりの処理件数（req/s）", v("report", "r
 fig("memory-startup", [("負荷中の最大メモリ（MiB）", [st.median(mem[a[0], "loaded"]) for a in APPS], ".0f"), ("起動から最初の応答まで（ms）", [st.median(start[a[0]]) for a in APPS], ".0f")], "どちらも棒が短いほど高性能です")
 per = lambda k: [med("mixed", a[0], k) / med("mixed", a[0], "rps") * 1e6 for a in APPS]
 fig("cpu", [("混在 1件あたりのアプリのCPU時間（µs）", per("app_cpu"), ".0f"), ("混在 1件あたりのDBのCPU時間（µs）", per("pg_cpu"), ".0f")], "どちらも棒が短いほど高性能です")
-print("railsに対する比", [a[0] for a in APPS])
+print(f"{APPS[0][0]}に対する比", [a[0] for a in APPS])
 for s in ["product", "detail", "list", "create", "report", "mixed"]:
-    print(s, *(f"{x / med(s, 'rails', 'rps'):.2f}" for x in v(s, "rps")), "p99", *(f"{x:.1f}" for x in v(s, "p99")))
+    print(s, *(f"{x / med(s, APPS[0][0], 'rps'):.2f}" for x in v(s, "rps")), "p99", *(f"{x:.1f}" for x in v(s, "p99")))
 print("mixed 同時2", [f"{x:.0f}" for x in v("mixed", "rps", "2")], "p50", v("mixed", "p50", "2"), "p99", v("mixed", "p99", "2"))

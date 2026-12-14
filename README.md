@@ -33,7 +33,7 @@ CPUを8コア以上割り当てたDocker、cargo、git、openssl、perl、python
 ./breakdown/setup.sh
 ./up.sh rails && docker run --rm -i --network bnet b-wrk bash -s < parity.sh
 ./bench.sh
-./startup.sh > results/<日時>/startup.tsv
+./startup.sh > results/<日時>/startup.tsv   # bench.shで構成を選んだときは同じ引数を渡す
 python3 agg.py results/<日時>/results.tsv
 uv run --with matplotlib charts.py results/<日時> <出力先>
 ```

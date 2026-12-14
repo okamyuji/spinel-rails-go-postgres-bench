@@ -1,0 +1,2 @@
+threshold=default collections_per_s=1626 stopped=19.7% window=6s
+threshold=16384 collections_per_s=212 stopped=4.2% window=6s
